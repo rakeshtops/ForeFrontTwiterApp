@@ -1,0 +1,256 @@
+﻿@model List<ForeFrontTwiterApp.Models.BlogViewModel>
+@{
+    ViewData["Title"] = "My Blog Feed";
+}
+
+<style>
+    body {
+        background-color: #f4f6fb;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Top Gradient Header Banner */
+    .feed-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.25);
+        margin-bottom: 2rem;
+    }
+
+    .btn-create {
+        background-color: #ffffff;
+        color: #667eea;
+        font-weight: 600;
+        border-radius: 10px;
+        padding: 10px 20px;
+        border: none;
+        transition: all 0.2s ease;
+    }
+
+        .btn-create:hover {
+            background-color: #f8f9fa;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            color: #5a6fd1;
+        }
+
+    .btn-logout {
+        background-color: rgba(255, 255, 255, 0.18);
+        color: white;
+        font-weight: 600;
+        border-radius: 10px;
+        padding: 10px 18px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: all 0.2s ease;
+    }
+
+        .btn-logout:hover {
+            background-color: #dc3545;
+            border-color: #dc3545;
+            color: white;
+        }
+
+    /* Modern Blog Card */
+    .blog-card {
+        background: #ffffff;
+        border: none;
+        border-radius: 16px;
+        padding: 1.75rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        border-left: 5px solid transparent;
+    }
+
+        .blog-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+        }
+
+        .blog-card.public-border {
+            border-left-color: #28a745;
+        }
+
+        .blog-card.private-border {
+            border-left-color: #dc3545;
+        }
+
+    /* Author Avatar Circle */
+    .author-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-right: 12px;
+    }
+
+    /* Soft Badges */
+    .badge-public {
+        background-color: #e6f7ed;
+        color: #1e7e34;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.8rem;
+    }
+
+    .badge-private {
+        background-color: #fde8e8;
+        color: #c82333;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.8rem;
+    }
+
+    .blog-title {
+        font-weight: 700;
+        color: #2d3748;
+        margin-top: 1rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .blog-content {
+        color: #4a5568;
+        line-height: 1.65;
+        font-size: 1rem;
+        white-space: pre-line; /* Line breaks ko preserve rakhega */
+    }
+
+    /* Action Buttons with Proper Gap */
+    .action-buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 1.25rem;
+        padding-top: 1rem;
+        border-top: 1px solid #edf2f7;
+    }
+
+    .btn-edit-soft {
+        background-color: #fff8e6;
+        color: #d97706;
+        border: 1px solid #fde68a;
+        font-weight: 600;
+        border-radius: 8px;
+        padding: 6px 16px;
+        transition: all 0.2s;
+    }
+
+        .btn-edit-soft:hover {
+            background-color: #f59e0b;
+            color: white;
+        }
+
+    .btn-delete-soft {
+        background-color: #fef2f2;
+        color: #dc2626;
+        border: 1px solid #fecaca;
+        font-weight: 600;
+        border-radius: 8px;
+        padding: 6px 16px;
+        transition: all 0.2s;
+    }
+
+        .btn-delete-soft:hover {
+            background-color: #dc2626;
+            color: white;
+        }
+</style>
+
+<div class="container py-4" style="max-width: 850px;">
+
+    <!-- Top Header Banner -->
+    <div class="feed-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <h2 class="fw-bold mb-1">Welcome, @ViewBag.CurrentUserName! 👋</h2>
+            <p class="mb-0 opacity-75 small">Apne vichar share karein aur community ke public blogs padhein</p>
+        </div>
+        <div class="d-flex" style="gap: 10px;">
+            <a asp-action="Create" class="btn btn-create">+ Naya Blog</a>
+            <a asp-controller="Account" asp-action="Logout" class="btn btn-logout">Logout</a>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Blog List Section -->
+    @if (Model.Count == 0)
+    {
+        <div class="text-center bg-white p-5 rounded-4 shadow-sm">
+            <h4 class="text-muted mb-2">Abhi koi blog available nahi hai 📝</h4>
+            <p class="text-muted small mb-3">Apna pehla blog likhkar shuruat karein!</p>
+            <a asp-action="Create" class="btn btn-primary px-4 py-2 rounded-3">Pehla Blog Likhein</a>
+        </div>
+    }
+    else
+    {
+        foreach (var blog in Model)
+        {
+            bool isMyBlog = blog.UserId == (int)ViewBag.CurrentUserId;
+            string authorDisplay = isMyBlog ? "You" : blog.AuthorName;
+            string firstLetter = !string.IsNullOrEmpty(blog.AuthorName) ? blog.AuthorName.Substring(0, 1).ToUpper() : "U";
+
+            <div class="blog-card @(blog.BlogType == "Private" ? "private-border" : "public-border")">
+                <!-- Card Top: Author Info & Privacy Badge -->
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <div class="author-avatar">@firstLetter</div>
+                        <div>
+                            <div class="fw-bold text-dark">
+                                @authorDisplay
+                                @if (isMyBlog)
+                                {
+                                    <span class="badge bg-light text-primary border ms-1" style="font-size: 0.7rem;">Author</span>
+                                }
+                            </div>
+                            <div class="text-muted small">@blog.CreatedAt.ToString("dd MMM yyyy • hh:mm tt")</div>
+                        </div>
+                    </div>
+
+                    <span class="@(blog.BlogType == "Private" ? "badge-private" : "badge-public")">
+                        @(blog.BlogType == "Private" ? "🔒 Private" : "🌍 Public")
+                    </span>
+                </div>
+
+                <!-- Card Middle: Title & Content -->
+                <h4 class="blog-title">@blog.Title</h4>
+                <p class="blog-content mb-0">@blog.Content</p>
+
+                <!-- Card Bottom: Edit & Delete Buttons (Only for Owner) -->
+                @if (isMyBlog)
+                {
+                    <div class="action-buttons">
+                        <a asp-action="Edit" asp-route-id="@blog.BlogId" class="btn btn-sm btn-edit-soft">✏️ Edit</a>
+
+                        <form asp-action="Delete" asp-route-id="@blog.BlogId" method="post"
+                              onsubmit="return confirm('Kya aap sach mein is blog ko delete karna chahte hain?');">
+                            <button type="submit" class="btn btn-sm btn-delete-soft">🗑️ Delete</button>
+                        </form>
+                    </div>
+                }
+            </div>
+        }
+    }
+</div>

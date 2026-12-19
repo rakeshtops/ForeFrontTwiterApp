@@ -1,0 +1,193 @@
+﻿@model ForeFrontTwiterApp.Models.BlogViewModel
+@{
+    ViewData["Title"] = "Naya Blog Likhein";
+}
+
+<style>
+    body {
+        background-color: #f4f6fb;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .create-wrapper {
+        max-width: 720px;
+        margin: 2rem auto;
+    }
+
+    .create-card {
+        background: #ffffff;
+        border: none;
+        border-radius: 18px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+    }
+
+    /* Top Gradient Header */
+    .create-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 1.75rem 2rem;
+    }
+
+    .create-body {
+        padding: 2rem;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 12px 16px;
+        border: 1px solid #e2e8f0;
+        background-color: #f8fafc;
+        transition: all 0.3s ease;
+    }
+
+        .form-control:focus {
+            background-color: #ffffff;
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.2);
+        }
+
+    /* Interactive Radio Cards */
+    .visibility-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .visibility-option {
+        position: relative;
+    }
+
+        .visibility-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+    .visibility-label {
+        display: block;
+        padding: 16px;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        background-color: #ffffff;
+    }
+
+        .visibility-label:hover {
+            border-color: #cbd5e1;
+            background-color: #f8fafc;
+        }
+
+    /* Public Selected State */
+    #typePublic:checked + .visibility-label {
+        border-color: #28a745;
+        background-color: #f0fdf4;
+        box-shadow: 0 4px 12px rgba(40, 167, 69, 0.12);
+    }
+
+    /* Private Selected State */
+    #typePrivate:checked + .visibility-label {
+        border-color: #dc3545;
+        background-color: #fef2f2;
+        box-shadow: 0 4px 12px rgba(220, 53, 69, 0.12);
+    }
+
+    .btn-publish {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 10px;
+        padding: 12px 28px;
+        font-weight: 600;
+        color: white;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .btn-publish:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.35);
+            color: white;
+        }
+
+    .btn-back {
+        background-color: #edf2f7;
+        color: #4a5568;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 22px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+        .btn-back:hover {
+            background-color: #e2e8f0;
+            color: #2d3748;
+        }
+</style>
+
+<div class="container create-wrapper">
+    <div class="create-card">
+        <!-- Card Header -->
+        <div class="create-header d-flex justify-content-between align-items-center">
+            <div>
+                <h3 class="fw-bold mb-1">Naya Blog Likhein ✍️</h3>
+                <p class="mb-0 small opacity-75">Apne thoughts likhein aur visibility choose karein</p>
+            </div>
+            <a asp-action="Index" class="btn btn-sm btn-light fw-semibold rounded-3 px-3">← Back</a>
+        </div>
+
+        <!-- Card Body -->
+        <div class="create-body">
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                <!-- Title Input -->
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-dark">Blog Title</label>
+                    <input asp-for="Title" class="form-control form-control-lg" placeholder="Ek aakarshak title likhein..." />
+                    <span asp-validation-for="Title" class="text-danger small"></span>
+                </div>
+
+                <!-- Content Textarea -->
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-dark">Blog Content</label>
+                    <textarea asp-for="Content" class="form-control" rows="6" placeholder="Apni kahani, tutorial ya vichar yahan likhein..."></textarea>
+                    <span asp-validation-for="Content" class="text-danger small"></span>
+                </div>
+
+                <!-- Interactive Radio Cards for Public / Private -->
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-dark d-block mb-2">Blog Visibility (Kaun dekh sakta hai?)</label>
+
+                    <div class="visibility-grid">
+                        <!-- Public Option -->
+                        <div class="visibility-option">
+                            <input type="radio" asp-for="BlogType" value="Public" id="typePublic" checked />
+                            <label class="visibility-label" for="typePublic">
+                                <div class="fw-bold text-success mb-1">🌍 Public</div>
+                                <div class="text-muted small">Sabhi users is blog ko feed mein padh sakenge.</div>
+                            </label>
+                        </div>
+
+                        <!-- Private Option -->
+                        <div class="visibility-option">
+                            <input type="radio" asp-for="BlogType" value="Private" id="typePrivate" />
+                            <label class="visibility-label" for="typePrivate">
+                                <div class="fw-bold text-danger mb-1">🔒 Private</div>
+                                <div class="text-muted small">Yeh blog sirf aapke account mein dikhega.</div>
+                            </label>
+                        </div>
+                    </div>
+                    <span asp-validation-for="BlogType" class="text-danger small"></span>
+                </div>
+
+                <!-- Submit & Cancel Buttons -->
+                <div class="d-flex justify-content-end pt-3 border-top" style="gap: 12px;">
+                    <a asp-action="Index" class="btn btn-back">Cancel</a>
+                    <button type="submit" class="btn btn-publish">Publish Blog 🚀</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
