@@ -1,0 +1,21 @@
+CREATE TABLE [dbo].[Users] (
+    [Id] INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    [FullName] NVARCHAR(100) NOT NULL,
+    [Email] NVARCHAR(100) NOT NULL UNIQUE,
+    [PasswordHash] NVARCHAR(MAX) NOT NULL
+);
+GO
+
+-- 2. अब Blogs table बनाएं
+CREATE TABLE [dbo].[Blogs] (
+    [BlogId] INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+    [UserId] INT NOT NULL,
+    [Title] NVARCHAR(200) NOT NULL,
+    [Content] NVARCHAR(MAX) NOT NULL,
+    [BlogType] NVARCHAR(20) NOT NULL, -- 'Public' या 'Private' के लिए
+    [CreatedAt] DATETIME NOT NULL DEFAULT GETDATE(),
+    
+    CONSTRAINT [FK_Blogs_Users] FOREIGN KEY ([UserId]) 
+        REFERENCES [dbo].[Users]([Id]) ON DELETE CASCADE
+);
+GO
